@@ -10,9 +10,12 @@ module alu(
         case(opcode)
             3'b000: result = a + b; 
             3'b001: result = a - b;
-            default: result = 8'b00000000;
+            3'b010: result = a + b; 
+            3'b011: result = a + b;
+            default: result = 8'b0;
         endcase
     end
 
-    assign zero_flag = (result == 8'b00000000) ? 1'b1 : 1'b0;
+    assign zero_flag = (result == 8'b0) ? 1'b1 : 1'b0;
+    
 endmodule
